@@ -6,6 +6,7 @@ This directory contains my reusable github workflows.
 
 - Create a github workflow `.github\workflows\ci.yml` in the repo
 - Add the following code to the file and replace `LANGUAGE` with the language you're working with
+- Add the `with:` option if you want to run the CI on a specific folder
 
 ```
 name: CI
@@ -20,4 +21,7 @@ on:
 jobs:
   LANGUAGE-ci:
     uses: tibtiq/.github/.github/workflows/LANGUAGE-ci.yaml@main
+    with:
+      working-directory: RELATIVE_DIRECTORY
+
 ```
