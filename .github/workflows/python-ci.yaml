@@ -46,7 +46,7 @@ jobs:
     - uses: astral-sh/setup-uv@v10.0.1
     - run: uvx ruff format --check .
 
-  type_consistency:
+  type_checker:
     runs-on: ubuntu-latest
     needs: [ lock_file ]
     defaults:
@@ -76,7 +76,7 @@ jobs:
 
   build:
     runs-on: [ ubuntu-latest ]
-    needs: [ linter, formatter, type_consistency, tests ]
+    needs: [ linter, formatter, type_checker, tests ]
     steps:
     - uses: actions/checkout@v7
     - uses: astral-sh/setup-uv@v10.0.1
