@@ -24,7 +24,7 @@ jobs:
     - uses: astral-sh/setup-uv@v10.0.1
     - run: uv lock --locked
 
-  linting:
+  linter:
     runs-on: ubuntu-latest
     needs: [ lock_file ]
     defaults:
@@ -35,7 +35,7 @@ jobs:
     - uses: astral-sh/setup-uv@v10.0.1
     - run: uvx ruff check --output-format=github .
 
-  formatting:
+  formatter:
     runs-on: ubuntu-latest
     needs: [ lock_file ]
     defaults:
@@ -59,7 +59,7 @@ jobs:
 
   # build:
   #   runs-on: [ubuntu-latest]
-  #   needs: [linting, formatting, type_consistency, tests]
+  #   needs: [linter, formatter, type_consistency, tests]
   #   steps:
   #     - uses: actions/checkout@v7
   #     - uses: astral-sh/setup-uv@v10.0.1
